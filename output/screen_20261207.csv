@@ -1,0 +1,23 @@
+﻿market,code,name,date,close,change_pct,cond1_ma20,cond2_kd,cond3_chips,cond4_margin_ok,cond5_breakout_vol,cond6_momentum,cond7_bollinger,checklist_count,tier,score,notes
+TWSE,5521,工信,20261207,11.7,2.6315789473684212,True,False,False,True,True,False,True,4,等待確認,60.0,站穩月線且月線向上；外資當天淨買超；帶量突破近20日高且收盤站穩；站上布林上軌且上軌向上(波動擴張)
+TWSE,2548,華固,20261207,97.7,-0.4077471967380224,True,False,True,True,False,False,False,3,等待確認,60.0,站穩月線且月線向上；外資當天淨買超；投信連買3日+；外資+投信同步買超
+TWSE,9933,中鼎,20261207,59.4,-3.414634146341464,True,False,True,True,False,False,False,3,等待確認,60.0,站穩月線且月線向上；外資當天淨買超；投信連買3日+；外資+投信同步買超
+TWSE,00664R,國泰臺灣加權反1,20261207,1.82,4.597701149425287,True,True,False,True,False,False,False,3,等待確認,59.5,站穩月線且月線向上；K上穿D golden cross；價漲、融資未增(甚至下降)，籌碼乾淨；量增收紅但尚未突破前高
+TWSE,00686R,群益臺灣加權反1,20261207,1.13,4.629629629629631,True,True,False,True,False,False,False,3,等待確認,59.5,站穩月線且月線向上；K上穿D golden cross；外資當天淨買超；價漲、融資未增(甚至下降)，籌碼乾淨；量增收紅但尚未突破前高
+TWSE,2504,國產,20261207,31.4,-1.257861635220126,True,False,True,True,False,False,False,3,等待確認,57.5,站穩月線且月線向上；外資當天淨買超；投信連買3日+；外資+投信同步買超
+TWSE,6213,聯茂,20261207,528.0,-9.897610921501707,True,False,True,True,False,False,False,3,等待確認,54.0,站上月線；外資當天淨買超；投信連買3日+；外資+投信同步買超
+TWSE,2542,興富發,20261207,37.95,-1.937984496124031,True,False,True,True,False,False,False,3,等待確認,51.5,站上月線；外資當天淨買超；投信連買3日+；外資+投信同步買超
+TWSE,2412,中華電,20261207,166.0,3.1055900621118013,True,True,False,True,False,False,False,3,等待確認,47.5,站穩月線且月線向上；K上穿D golden cross；外資當天淨買超；價漲、融資未增(甚至下降)，籌碼乾淨
+TWSE,2027,大成鋼,20261207,46.25,-0.21574973031283715,True,False,True,True,False,False,False,3,等待確認,45.5,剛站回月線(觀察)；外資當天淨買超；投信連買3日+；外資+投信同步買超
+TWSE,3035,智原,20261207,178.5,-4.289544235924933,True,False,True,True,False,False,False,3,等待確認,45.5,剛站回月線(觀察)；外資當天淨買超；投信連買3日+；外資+投信同步買超
+TWSE,1416,廣豐,20261207,17.0,-4.225352112676056,True,False,False,True,False,True,False,3,等待確認,44.0,站穩月線且月線向上；⚠️爆量但留長上影線；MACD翻紅+RSI區間內+5日線在10日線上
+TWSE,2468,華經,20261207,72.5,-3.718459495351926,True,False,False,True,False,True,False,3,等待確認,44.0,站穩月線且月線向上；⚠️爆量但留長上影線；MACD翻紅+RSI區間內+5日線在10日線上
+TWSE,2480,敦陽科,20261207,187.5,-9.420289855072465,True,False,False,True,False,True,False,3,等待確認,44.0,站穩月線且月線向上；外資當天淨買超；⚠️爆量但留長上影線；MACD翻紅+RSI區間內+5日線在10日線上
+TWSE,3704,合勤控,20261207,40.4,3.5897435897435894,True,False,False,True,False,False,True,3,等待確認,44.0,站穩月線且月線向上；⚠️爆量但留長上影線；站上布林上軌且上軌向上(波動擴張)
+TWSE,6446,藥華藥,20261207,1240.0,-0.8,True,False,False,True,False,True,False,3,等待確認,44.0,站穩月線且月線向上；⚠️爆量但留長上影線；MACD翻紅+RSI區間內+5日線在10日線上
+TWSE,6919,康霈*,20261207,69.0,-9.090909090909092,True,False,False,True,False,True,False,3,等待確認,44.0,站穩月線且月線向上；⚠️爆量但留長上影線；MACD翻紅+RSI區間內+5日線在10日線上
+TWSE,2254,巨鎧精密-創,20261207,114.5,0.43859649122807015,True,False,False,True,False,False,True,3,等待確認,42.5,站穩月線且月線向上；外資當天淨買超；價漲、融資未增(甚至下降)，籌碼乾淨；站上布林上軌且上軌向上(波動擴張)
+TWSE,3029,零壹,20261207,152.0,0.33003300330033003,True,False,False,False,True,False,True,3,等待確認,42.5,站穩月線且月線向上；⚠️股價漲但融資同步暴增(散戶追價，小心)；帶量突破近20日高且收盤站穩；站上布林上軌且上軌向上(波動擴張)
+TWSE,6112,邁達特,20261207,50.2,-9.222423146473778,True,False,False,True,False,True,False,3,等待確認,40.0,站穩月線且月線向上；MACD翻紅+RSI區間內+5日線在10日線上
+TWSE,00897,富邦基因免疫生技,20261207,14.41,1.6220028208744712,True,True,False,True,False,False,False,3,等待確認,35.0,剛站回月線(觀察)；K由下往上轉；價漲、融資未增(甚至下降)，籌碼乾淨
+TWSE,3051,力特,20261207,20.4,6.527415143603134,True,False,False,True,False,True,False,3,等待確認,32.0,剛站回月線(觀察)；⚠️爆量但留長上影線；MACD翻紅+RSI區間內+5日線在10日線上
