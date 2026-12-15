@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隔日當沖候選 2026-12-15</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card-bg: #ffffff;
+    --text: #1a1d23;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --fire: #dc2626;
+    --fire-bg: #fef2f2;
+    --good: #2563eb;
+    --good-bg: #eff6ff;
+    --watch: #6b7280;
+    --watch-bg: #f3f4f6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    padding: 20px 16px 12px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  .subtitle { color: var(--muted); font-size: 0.9rem; }
+  .disclaimer {
+    max-width: 900px; margin: 0 auto 16px; padding: 10px 16px;
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px;
+    font-size: 0.82rem; color: #92400e;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 0 16px 40px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  }
+  .name { font-weight: 600; font-size: 1.02rem; }
+  .code { color: var(--muted); font-size: 0.85rem; }
+  .price { text-align: right; }
+  .close { font-weight: 600; font-size: 1.05rem; }
+  .change-up { color: var(--fire); font-size: 0.85rem; }
+  .change-down { color: #16a34a; font-size: 0.85rem; }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 600; margin-top: 8px;
+  }
+  .tier-fire { background: var(--fire-bg); color: var(--fire); }
+  .tier-good { background: var(--good-bg); color: var(--good); }
+  .tier-watch { background: var(--watch-bg); color: var(--watch); }
+  .conds {
+    display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;
+  }
+  .cond {
+    font-size: 0.76rem; padding: 3px 7px; border-radius: 6px;
+    background: var(--watch-bg); color: var(--muted);
+  }
+  .cond.pass { background: #ecfdf5; color: #059669; }
+  .score { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+  .score b { color: var(--text); }
+  .notes { margin-top: 8px; font-size: 0.82rem; color: var(--text); }
+  .empty {
+    text-align: center; color: var(--muted); padding: 40px 16px;
+  }
+  .history {
+    max-width: 900px; margin: 24px auto 0; padding: 0 16px;
+    font-size: 0.85rem; color: var(--muted);
+  }
+  .history a { color: var(--good); text-decoration: none; margin-right: 10px; }
+  footer {
+    max-width: 900px; margin: 24px auto 40px; padding: 0 16px;
+    font-size: 0.78rem; color: var(--muted);
+  }
+  .nav { margin-top: 8px; font-size: 0.9rem; }
+  .nav a { color: var(--good); text-decoration: none; font-weight: 600; }
+  .side-long { background: var(--fire-bg); color: var(--fire); }
+  .side-short { background: #ecfdf5; color: #16a34a; }
+  .levels {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 8px;
+    margin-top: 10px; font-size: 0.8rem; color: var(--muted);
+  }
+  .levels b { color: var(--text); font-weight: 600; }
+  .stats { margin-top: 6px; font-size: 0.8rem; color: var(--muted); }
+  .card { position: relative; }
+  .wl-wrap { position: relative; display: flex; justify-content: flex-end; margin-top: 10px; }
+  .wl-btn, .wl-small, .wl-tab {
+    font: inherit; font-size: 0.8rem; cursor: pointer; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--card-bg); color: var(--text); padding: 4px 12px;
+  }
+  .wl-btn.wl-on { color: #b45309; border-color: #f59e0b; background: #fffbeb; }
+  .wl-small:disabled, .wl-tab:disabled { opacity: 0.45; cursor: not-allowed; }
+  .wl-danger { color: var(--fire); }
+  .wl-menu {
+    position: absolute; right: 0; top: 100%; margin-top: 4px; z-index: 10; min-width: 200px;
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15); padding: 6px;
+  }
+  .wl-menu-title { font-size: 0.75rem; color: var(--muted); padding: 4px 8px; }
+  .wl-menu-item {
+    display: block; width: 100%; text-align: left; font: inherit; font-size: 0.88rem;
+    background: none; border: 0; color: var(--text); padding: 8px; border-radius: 6px; cursor: pointer;
+  }
+  .wl-menu-item:hover { background: var(--watch-bg); }
+  .wl-menu-link { display: block; font-size: 0.8rem; padding: 6px 8px; color: var(--good); text-decoration: none; }
+  .wl-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wl-tab.active { background: var(--good); border-color: var(--good); color: #fff; font-weight: 600; }
+  .wl-tab-add { border-style: dashed; color: var(--good); }
+  .wl-hint { font-size: 0.78rem; color: var(--muted); margin: 6px 0; min-height: 1em; }
+  .wl-bar { display: flex; gap: 8px; margin: 10px 0; }
+  .wl-add { display: flex; gap: 8px; margin-top: 6px; }
+  .wl-add input, .wl-io-box {
+    flex: 1; min-width: 0; font: inherit; font-size: 0.9rem; padding: 6px 10px;
+    border: 1px solid var(--border); border-radius: 8px; background: var(--card-bg); color: var(--text);
+  }
+  .wl-io-box { display: block; width: 100%; margin-top: 8px; font-size: 0.75rem; }
+  .wl-io { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .wl-remove { margin-top: 10px; }
+  [hidden] { display: none !important; }
+  .wl-sync {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 14px;
+  }
+  .wl-sync-title { font-weight: 600; font-size: 0.92rem; }
+  .wl-sync-ok { color: #059669; }
+  .wl-sync-error { color: var(--fire); }
+  .wl-steps { margin: 6px 0; padding-left: 20px; font-size: 0.82rem; color: var(--muted); }
+  .wl-steps a { color: var(--good); }
+  .wl-an { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 8px; }
+  .wl-an summary { cursor: pointer; font-size: 0.84rem; list-style: none; }
+  .wl-an summary::-webkit-details-marker { display: none; }
+  .wl-an summary::before { content: "▸ "; color: var(--muted); }
+  .wl-an[open] summary::before { content: "▾ "; }
+  .wl-an table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem; }
+  .wl-an th, .wl-an td { padding: 5px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+  .wl-an th { color: var(--muted); font-weight: 500; width: 38%; }
+  .wl-an td { font-weight: 600; }
+  .wl-an .dot-g { color: #059669; } .wl-an .dot-y { color: #ca8a04; }
+  .wl-an .dot-o { color: #ea580c; } .wl-an .dot-r { color: var(--fire); } .wl-an .dot-n { color: var(--muted); }
+  .wl-an .wl-an-note { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111318; --card-bg: #1a1d23; --text: #e5e7eb; --muted: #9ca3af;
+      --border: #2b2f38; --fire-bg: #3a1a1a; --good-bg: #16233d; --watch-bg: #23262e;
+    }
+    .disclaimer { background: #2a2210; border-color: #4a3b12; color: #fbbf24; }
+    .wl-btn.wl-on { background: #2a2210; border-color: #b45309; color: #fbbf24; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ 隔日當沖候選名單</h1>
+  <div class="subtitle">資料日期：2026-12-15（給下一個交易日盤前參考）　｜　通過流動性濾網 115 檔，
+    分數≥60 列出 30 檔（偏多 9／偏空 21）　｜　⚠️本次未取得官方可當沖清單，請自行確認標的可當沖</div>
+  <div class="nav"><a href="../reports/20261215.html">← 回波段選股名單</a>　<a href="../watchlist.html">⭐ 我的關注</a></div>
+</header>
+<div class="disclaimer">
+  只用<b>日K資料</b>挑「明天值得盯盤」的股票：流動性夠、波動夠、有人氣、方向清楚。看不到盤中分時與開盤跳空，
+  <b>不是進出場建議</b>。參考價位只是讓你盤前先標好關鍵價，實際進場請看開盤後量價，並嚴守停損。
+  當沖失敗要自行負擔價差、手續費與證交稅，也可能因違約交割產生法律責任，請先確認已開通當沖資格與額度。
+</div>
+<main>
+<div class="grid">
+<div class="card" data-code="2379">
+  <div class="card-top">
+    <div>
+      <div class="name">瑞昱</div>
+      <div class="code">2379　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">629.00</div>
+      <div class="change-down">-4.26%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　89.4 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond">D收盤 ✕</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 5,958 張／37.5 億　｜　ATR 6.6%　｜　量比 1.8x</div>
+  <div class="levels">
+    <div>今日高 <b>646.00</b></div><div>Pivot <b>632.00</b></div><div>R1 <b>643.00</b></div>
+    <div>今日低 <b>621.00</b></div><div>ATR <b>41.30</b></div><div>S1 <b>618.00</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>20.65</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">量能放大1.8倍；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="6416">
+  <div class="card-top">
+    <div>
+      <div class="name">瑞祺電通</div>
+      <div class="code">6416　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">146.00</div>
+      <div class="change-up">+9.77%</div>
+    </div>
+  </div>
+  <span class="badge side-long">偏多　88.4 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 15,231 張／22.2 億　｜　ATR 6.8%　｜　量比 3.3x</div>
+  <div class="levels">
+    <div>今日高 <b>146.00</b></div><div>Pivot <b>140.00</b></div><div>R1 <b>152.00</b></div>
+    <div>今日低 <b>128.00</b></div><div>ATR <b>9.94</b></div><div>S1 <b>134.00</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>4.97</b> 元（站上今日高/R1 再考慮做多，跌破進場價減此距離停損）</div>
+  <div class="notes">量能放大3.3倍；收在最高附近，尾盤強；突破近20日高點；法人同步買超；⚠️收漲停附近，明天容易跳空開高，追價風險大</div>
+</div>
+
+<div class="card" data-code="4763">
+  <div class="card-top">
+    <div>
+      <div class="name">材料*-KY</div>
+      <div class="code">4763　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">28.50</div>
+      <div class="change-down">-5.16%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　88.3 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 11,088 張／3.2 億　｜　ATR 6.7%　｜　量比 2.7x</div>
+  <div class="levels">
+    <div>今日高 <b>29.85</b></div><div>Pivot <b>28.93</b></div><div>R1 <b>29.42</b></div>
+    <div>今日低 <b>28.45</b></div><div>ATR <b>1.91</b></div><div>S1 <b>28.02</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>0.95</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">量能放大2.7倍；收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="3149">
+  <div class="card-top">
+    <div>
+      <div class="name">正達</div>
+      <div class="code">3149　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">64.60</div>
+      <div class="change-up">+9.86%</div>
+    </div>
+  </div>
+  <span class="badge side-long">偏多　83.7 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 13,938 張／9.0 億　｜　ATR 7.6%　｜　量比 3.3x</div>
+  <div class="levels">
+    <div>今日高 <b>64.60</b></div><div>Pivot <b>62.83</b></div><div>R1 <b>66.37</b></div>
+    <div>今日低 <b>59.30</b></div><div>ATR <b>4.90</b></div><div>S1 <b>61.07</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>2.45</b> 元（站上今日高/R1 再考慮做多，跌破進場價減此距離停損）</div>
+  <div class="notes">量能放大3.3倍；收在最高附近，尾盤強；均線多頭排列；法人同步買超；⚠️收漲停附近，明天容易跳空開高，追價風險大</div>
+</div>
+
+<div class="card" data-code="7765">
+  <div class="card-top">
+    <div>
+      <div class="name">中華資安</div>
+      <div class="code">7765　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">464.00</div>
+      <div class="change-up">+1.42%</div>
+    </div>
+  </div>
+  <span class="badge side-long">偏多　82.6 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond">D收盤 ✕</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 23,159 張／107.5 億　｜　ATR 6.9%　｜　量比 2.3x</div>
+  <div class="levels">
+    <div>今日高 <b>495.50</b></div><div>Pivot <b>467.83</b></div><div>R1 <b>491.67</b></div>
+    <div>今日低 <b>444.00</b></div><div>ATR <b>31.91</b></div><div>S1 <b>440.17</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>15.96</b> 元（站上今日高/R1 再考慮做多，跌破進場價減此距離停損）</div>
+  <div class="notes">量能放大2.3倍；突破近20日高點；法人同步買超</div>
+</div>
+
+<div class="card" data-code="2359">
+  <div class="card-top">
+    <div>
+      <div class="name">所羅門</div>
+      <div class="code">2359　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">98.70</div>
+      <div class="change-up">+2.17%</div>
+    </div>
+  </div>
+  <span class="badge side-long">偏多　82.2 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond">D收盤 ✕</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 17,913 張／17.7 億　｜　ATR 7.8%　｜　量比 2.6x</div>
+  <div class="levels">
+    <div>今日高 <b>106.00</b></div><div>Pivot <b>100.10</b></div><div>R1 <b>104.60</b></div>
+    <div>今日低 <b>95.60</b></div><div>ATR <b>7.66</b></div><div>S1 <b>94.20</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>3.83</b> 元（站上今日高/R1 再考慮做多，跌破進場價減此距離停損）</div>
+  <div class="notes">量能放大2.6倍；均線多頭排列；法人同步買超</div>
+</div>
+
+<div class="card" data-code="2881">
+  <div class="card-top">
+    <div>
+      <div class="name">富邦金</div>
+      <div class="code">2881　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">117.50</div>
+      <div class="change-down">-2.49%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　81.6 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 24,826 張／29.2 億　｜　ATR 5.5%　｜　量比 1.1x</div>
+  <div class="levels">
+    <div>今日高 <b>121.00</b></div><div>Pivot <b>118.50</b></div><div>R1 <b>120.00</b></div>
+    <div>今日低 <b>117.00</b></div><div>ATR <b>6.44</b></div><div>S1 <b>116.00</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>3.22</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="3189">
+  <div class="card-top">
+    <div>
+      <div class="name">景碩</div>
+      <div class="code">3189　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">389.00</div>
+      <div class="change-down">-6.94%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　81.5 分</span>
+  <div class="conds"><span class="cond">A波動 ✕</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond">D收盤 ✕</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 39,961 張／155.4 億　｜　ATR 15.5%　｜　量比 1.9x</div>
+  <div class="levels">
+    <div>今日高 <b>418.00</b></div><div>Pivot <b>394.50</b></div><div>R1 <b>412.50</b></div>
+    <div>今日低 <b>376.50</b></div><div>ATR <b>60.12</b></div><div>S1 <b>371.00</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>30.06</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">⚠️波動過大(ATR 15.5%)，停損要放寬、部位要縮小；量能放大1.9倍；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="1101">
+  <div class="card-top">
+    <div>
+      <div class="name">台泥</div>
+      <div class="code">1101　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">23.00</div>
+      <div class="change-down">-2.13%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　81.4 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 26,003 張／6.0 億　｜　ATR 3.4%　｜　量比 1.7x</div>
+  <div class="levels">
+    <div>今日高 <b>23.45</b></div><div>Pivot <b>23.12</b></div><div>R1 <b>23.33</b></div>
+    <div>今日低 <b>22.90</b></div><div>ATR <b>0.77</b></div><div>S1 <b>22.78</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>0.39</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">量能放大1.7倍；收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="3231">
+  <div class="card-top">
+    <div>
+      <div class="name">緯創</div>
+      <div class="code">3231　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">141.00</div>
+      <div class="change-down">-3.75%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　81.4 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 24,159 張／34.1 億　｜　ATR 6.3%　｜　量比 1.1x</div>
+  <div class="levels">
+    <div>今日高 <b>146.50</b></div><div>Pivot <b>142.50</b></div><div>R1 <b>145.00</b></div>
+    <div>今日低 <b>140.00</b></div><div>ATR <b>8.85</b></div><div>S1 <b>138.50</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>4.43</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="1795">
+  <div class="card-top">
+    <div>
+      <div class="name">美時</div>
+      <div class="code">1795　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">140.00</div>
+      <div class="change-up">+0.72%</div>
+    </div>
+  </div>
+  <span class="badge side-long">偏多　81.3 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond">D收盤 ✕</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 10,550 張／14.8 億　｜　ATR 6.5%　｜　量比 3.4x</div>
+  <div class="levels">
+    <div>今日高 <b>149.00</b></div><div>Pivot <b>141.33</b></div><div>R1 <b>147.67</b></div>
+    <div>今日低 <b>135.00</b></div><div>ATR <b>9.17</b></div><div>S1 <b>133.67</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>4.59</b> 元（站上今日高/R1 再考慮做多，跌破進場價減此距離停損）</div>
+  <div class="notes">量能放大3.4倍；均線多頭排列；法人同步買超</div>
+</div>
+
+<div class="card" data-code="2887">
+  <div class="card-top">
+    <div>
+      <div class="name">台新新光金</div>
+      <div class="code">2887　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">29.25</div>
+      <div class="change-down">-2.99%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　80.6 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 76,253 張／22.3 億　｜　ATR 5.7%　｜　量比 1.2x</div>
+  <div class="levels">
+    <div>今日高 <b>30.20</b></div><div>Pivot <b>29.50</b></div><div>R1 <b>29.95</b></div>
+    <div>今日低 <b>29.05</b></div><div>ATR <b>1.67</b></div><div>S1 <b>28.80</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>0.83</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="2347">
+  <div class="card-top">
+    <div>
+      <div class="name">聯強</div>
+      <div class="code">2347　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">72.00</div>
+      <div class="change-up">+1.12%</div>
+    </div>
+  </div>
+  <span class="badge side-long">偏多　80.3 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond pass">D收盤 ✓</span><span class="cond">E順勢 ✕</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 7,318 張／5.3 億　｜　ATR 3.9%　｜　量比 2.5x</div>
+  <div class="levels">
+    <div>今日高 <b>72.50</b></div><div>Pivot <b>71.50</b></div><div>R1 <b>73.00</b></div>
+    <div>今日低 <b>70.00</b></div><div>ATR <b>2.81</b></div><div>S1 <b>70.50</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>1.41</b> 元（站上今日高/R1 再考慮做多，跌破進場價減此距離停損）</div>
+  <div class="notes">量能放大2.5倍；收在最高附近，尾盤強；法人同步買超</div>
+</div>
+
+<div class="card" data-code="2412">
+  <div class="card-top">
+    <div>
+      <div class="name">中華電</div>
+      <div class="code">2412　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">172.50</div>
+      <div class="change-up">+2.07%</div>
+    </div>
+  </div>
+  <span class="badge side-long">偏多　80.2 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 16,505 張／28.5 億　｜　ATR 2.6%　｜　量比 1.0x</div>
+  <div class="levels">
+    <div>今日高 <b>173.00</b></div><div>Pivot <b>171.50</b></div><div>R1 <b>174.00</b></div>
+    <div>今日低 <b>169.00</b></div><div>ATR <b>4.55</b></div><div>S1 <b>170.00</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>2.27</b> 元（站上今日高/R1 再考慮做多，跌破進場價減此距離停損）</div>
+  <div class="notes">收在最高附近，尾盤強；突破近20日高點；法人同步買超</div>
+</div>
+
+<div class="card" data-code="2303">
+  <div class="card-top">
+    <div>
+      <div class="name">聯電</div>
+      <div class="code">2303　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">79.70</div>
+      <div class="change-down">-3.39%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　80.0 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 66,355 張／52.9 億　｜　ATR 7.3%　｜　量比 0.9x</div>
+  <div class="levels">
+    <div>今日高 <b>82.40</b></div><div>Pivot <b>80.40</b></div><div>R1 <b>81.70</b></div>
+    <div>今日低 <b>79.10</b></div><div>ATR <b>5.82</b></div><div>S1 <b>78.40</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>2.91</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；均線空頭排列；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="2317">
+  <div class="card-top">
+    <div>
+      <div class="name">鴻海</div>
+      <div class="code">2317　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">206.00</div>
+      <div class="change-down">-1.44%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　80.0 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 25,939 張／53.4 億　｜　ATR 4.6%　｜　量比 1.0x</div>
+  <div class="levels">
+    <div>今日高 <b>209.50</b></div><div>Pivot <b>206.83</b></div><div>R1 <b>208.67</b></div>
+    <div>今日低 <b>205.00</b></div><div>ATR <b>9.52</b></div><div>S1 <b>204.17</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>4.76</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；均線空頭排列；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="2891">
+  <div class="card-top">
+    <div>
+      <div class="name">中信金</div>
+      <div class="code">2891　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">55.30</div>
+      <div class="change-down">-3.32%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　80.0 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 53,906 張／29.8 億　｜　ATR 5.8%　｜　量比 1.0x</div>
+  <div class="levels">
+    <div>今日高 <b>57.20</b></div><div>Pivot <b>55.93</b></div><div>R1 <b>56.57</b></div>
+    <div>今日低 <b>55.30</b></div><div>ATR <b>3.21</b></div><div>S1 <b>54.67</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>1.60</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="2834">
+  <div class="card-top">
+    <div>
+      <div class="name">臺企銀</div>
+      <div class="code">2834　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">15.45</div>
+      <div class="change-down">-1.90%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　79.0 分</span>
+  <div class="conds"><span class="cond">A波動 ✕</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 25,915 張／4.0 億　｜　ATR 2.4%　｜　量比 1.9x</div>
+  <div class="levels">
+    <div>今日高 <b>15.70</b></div><div>Pivot <b>15.53</b></div><div>R1 <b>15.62</b></div>
+    <div>今日低 <b>15.45</b></div><div>ATR <b>0.37</b></div><div>S1 <b>15.37</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>0.18</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">量能放大1.9倍；收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="2883">
+  <div class="card-top">
+    <div>
+      <div class="name">凱基金</div>
+      <div class="code">2883　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">26.95</div>
+      <div class="change-down">-3.41%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　78.7 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 46,629 張／12.6 億　｜　ATR 5.0%　｜　量比 1.2x</div>
+  <div class="levels">
+    <div>今日高 <b>27.60</b></div><div>Pivot <b>27.12</b></div><div>R1 <b>27.43</b></div>
+    <div>今日低 <b>26.80</b></div><div>ATR <b>1.33</b></div><div>S1 <b>26.63</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>0.67</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="2885">
+  <div class="card-top">
+    <div>
+      <div class="name">元大金</div>
+      <div class="code">2885　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">55.00</div>
+      <div class="change-down">-5.17%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　78.7 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 23,685 張／13.0 億　｜　ATR 5.3%　｜　量比 1.2x</div>
+  <div class="levels">
+    <div>今日高 <b>57.30</b></div><div>Pivot <b>55.60</b></div><div>R1 <b>56.70</b></div>
+    <div>今日低 <b>54.50</b></div><div>ATR <b>2.90</b></div><div>S1 <b>53.90</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>1.45</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="6285">
+  <div class="card-top">
+    <div>
+      <div class="name">啟碁</div>
+      <div class="code">6285　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">211.50</div>
+      <div class="change-up">+3.42%</div>
+    </div>
+  </div>
+  <span class="badge side-long">偏多　78.6 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond pass">D收盤 ✓</span><span class="cond">E順勢 ✕</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 23,459 張／49.6 億　｜　ATR 7.8%　｜　量比 1.6x</div>
+  <div class="levels">
+    <div>今日高 <b>215.00</b></div><div>Pivot <b>207.67</b></div><div>R1 <b>218.83</b></div>
+    <div>今日低 <b>196.50</b></div><div>ATR <b>16.45</b></div><div>S1 <b>200.33</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>8.22</b> 元（站上今日高/R1 再考慮做多，跌破進場價減此距離停損）</div>
+  <div class="notes">量能放大1.6倍；收在最高附近，尾盤強；法人同步買超</div>
+</div>
+
+<div class="card" data-code="2801">
+  <div class="card-top">
+    <div>
+      <div class="name">彰銀</div>
+      <div class="code">2801　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">23.85</div>
+      <div class="change-down">-3.83%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　78.4 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 22,354 張／5.3 億　｜　ATR 3.7%　｜　量比 1.6x</div>
+  <div class="levels">
+    <div>今日高 <b>24.55</b></div><div>Pivot <b>24.05</b></div><div>R1 <b>24.35</b></div>
+    <div>今日低 <b>23.75</b></div><div>ATR <b>0.88</b></div><div>S1 <b>23.55</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>0.44</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">量能放大1.6倍；收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="4938">
+  <div class="card-top">
+    <div>
+      <div class="name">和碩</div>
+      <div class="code">4938　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">78.80</div>
+      <div class="change-down">-1.50%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　78.3 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 6,648 張／5.2 億　｜　ATR 5.0%　｜　量比 1.6x</div>
+  <div class="levels">
+    <div>今日高 <b>80.00</b></div><div>Pivot <b>79.07</b></div><div>R1 <b>79.73</b></div>
+    <div>今日低 <b>78.40</b></div><div>ATR <b>3.93</b></div><div>S1 <b>78.13</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>1.97</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">量能放大1.6倍；收在最低附近，尾盤弱；均線空頭排列；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="2882">
+  <div class="card-top">
+    <div>
+      <div class="name">國泰金</div>
+      <div class="code">2882　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">90.60</div>
+      <div class="change-down">-3.10%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　78.2 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 23,416 張／21.2 億　｜　ATR 5.0%　｜　量比 0.6x</div>
+  <div class="levels">
+    <div>今日高 <b>93.00</b></div><div>Pivot <b>91.27</b></div><div>R1 <b>92.33</b></div>
+    <div>今日低 <b>90.20</b></div><div>ATR <b>4.53</b></div><div>S1 <b>89.53</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>2.26</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="2382">
+  <div class="card-top">
+    <div>
+      <div class="name">廣達</div>
+      <div class="code">2382　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">258.50</div>
+      <div class="change-down">-2.45%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　78.1 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 7,815 張／20.2 億　｜　ATR 4.5%　｜　量比 1.0x</div>
+  <div class="levels">
+    <div>今日高 <b>265.50</b></div><div>Pivot <b>260.33</b></div><div>R1 <b>263.67</b></div>
+    <div>今日低 <b>257.00</b></div><div>ATR <b>11.68</b></div><div>S1 <b>255.17</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>5.84</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；均線空頭排列；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="1301">
+  <div class="card-top">
+    <div>
+      <div class="name">台塑</div>
+      <div class="code">1301　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">54.10</div>
+      <div class="change-down">-3.57%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　77.9 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 23,987 張／13.0 億　｜　ATR 6.7%　｜　量比 1.2x</div>
+  <div class="levels">
+    <div>今日高 <b>55.40</b></div><div>Pivot <b>54.40</b></div><div>R1 <b>55.10</b></div>
+    <div>今日低 <b>53.70</b></div><div>ATR <b>3.63</b></div><div>S1 <b>53.40</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>1.81</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="6183">
+  <div class="card-top">
+    <div>
+      <div class="name">關貿</div>
+      <div class="code">6183　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">109.50</div>
+      <div class="change-up">+1.86%</div>
+    </div>
+  </div>
+  <span class="badge side-long">偏多　77.0 分</span>
+  <div class="conds"><span class="cond pass">A波動 ✓</span><span class="cond pass">B流動性 ✓</span><span class="cond pass">C量能 ✓</span><span class="cond">D收盤 ✕</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 3,166 張／3.5 億　｜　ATR 3.7%　｜　量比 5.9x</div>
+  <div class="levels">
+    <div>今日高 <b>117.50</b></div><div>Pivot <b>109.00</b></div><div>R1 <b>118.00</b></div>
+    <div>今日低 <b>100.00</b></div><div>ATR <b>4.07</b></div><div>S1 <b>100.50</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>2.03</b> 元（站上今日高/R1 再考慮做多，跌破進場價減此距離停損）</div>
+  <div class="notes">量能放大5.9倍；均線多頭排列；法人同步買超</div>
+</div>
+
+<div class="card" data-code="4958">
+  <div class="card-top">
+    <div>
+      <div class="name">臻鼎-KY</div>
+      <div class="code">4958　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">269.50</div>
+      <div class="change-down">-5.93%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　76.1 分</span>
+  <div class="conds"><span class="cond">A波動 ✕</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 27,337 張／73.7 億　｜　ATR 13.6%　｜　量比 1.4x</div>
+  <div class="levels">
+    <div>今日高 <b>295.50</b></div><div>Pivot <b>276.33</b></div><div>R1 <b>288.67</b></div>
+    <div>今日低 <b>264.00</b></div><div>ATR <b>36.74</b></div><div>S1 <b>257.17</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>18.37</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">⚠️波動過大(ATR 13.6%)，停損要放寬、部位要縮小；收在最低附近，尾盤弱；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="8046">
+  <div class="card-top">
+    <div>
+      <div class="name">南電</div>
+      <div class="code">8046　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">483.50</div>
+      <div class="change-down">-6.30%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　75.3 分</span>
+  <div class="conds"><span class="cond">A波動 ✕</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond">D收盤 ✕</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 20,769 張／100.4 億　｜　ATR 17.5%　｜　量比 1.4x</div>
+  <div class="levels">
+    <div>今日高 <b>518.00</b></div><div>Pivot <b>490.00</b></div><div>R1 <b>511.50</b></div>
+    <div>今日低 <b>468.50</b></div><div>ATR <b>84.58</b></div><div>S1 <b>462.00</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>42.29</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">⚠️波動過大(ATR 17.5%)，停損要放寬、部位要縮小；跌破近20日低點；法人同步賣超</div>
+</div>
+
+<div class="card" data-code="2313">
+  <div class="card-top">
+    <div>
+      <div class="name">華通</div>
+      <div class="code">2313　TWSE</div>
+    </div>
+    <div class="price">
+      <div class="close">167.00</div>
+      <div class="change-down">-8.99%</div>
+    </div>
+  </div>
+  <span class="badge side-short">偏空　74.3 分</span>
+  <div class="conds"><span class="cond">A波動 ✕</span><span class="cond pass">B流動性 ✓</span><span class="cond">C量能 ✕</span><span class="cond pass">D收盤 ✓</span><span class="cond pass">E順勢 ✓</span><span class="cond pass">F法人 ✓</span></div>
+  <div class="stats">成交 44,926 張／75.0 億　｜　ATR 11.1%　｜　量比 1.3x</div>
+  <div class="levels">
+    <div>今日高 <b>181.50</b></div><div>Pivot <b>171.50</b></div><div>R1 <b>177.00</b></div>
+    <div>今日低 <b>166.00</b></div><div>ATR <b>18.49</b></div><div>S1 <b>161.50</b></div>
+  </div>
+  <div class="stats">參考停損距離：約 <b>9.24</b> 元（跌破今日低/S1 再考慮做空，漲過進場價加此距離停損）</div>
+  <div class="notes">⚠️波動過大(ATR 11.1%)，停損要放寬、部位要縮小；收在最低附近，尾盤弱；均線空頭排列；法人同步賣超</div>
+</div>
+</div>
+</main>
+<div class="history">
+  歷史紀錄：<a href="20261215.html">2026-12-15</a> <a href="20261209.html">2026-12-09</a> <a href="20261207.html">2026-12-07</a> <a href="20261204.html">2026-12-04</a> <a href="20261203.html">2026-12-03</a> <a href="20261202.html">2026-12-02</a> <a href="20261130.html">2026-11-30</a> <a href="20261127.html">2026-11-27</a> <a href="20261126.html">2026-11-26</a> <a href="20261125.html">2026-11-25</a> <a href="20261124.html">2026-11-24</a> <a href="20261123.html">2026-11-23</a> <a href="20261120.html">2026-11-20</a> <a href="20261119.html">2026-11-19</a> <a href="20261118.html">2026-11-18</a> <a href="20261117.html">2026-11-17</a> <a href="20261116.html">2026-11-16</a> <a href="20261113.html">2026-11-13</a> <a href="20261112.html">2026-11-12</a> <a href="20261111.html">2026-11-11</a> <a href="20261110.html">2026-11-10</a> <a href="20261109.html">2026-11-09</a> <a href="20261106.html">2026-11-06</a> <a href="20261105.html">2026-11-05</a> <a href="20261104.html">2026-11-04</a> <a href="20261103.html">2026-11-03</a> <a href="20261102.html">2026-11-02</a> <a href="20261030.html">2026-10-30</a> <a href="20261029.html">2026-10-29</a> <a href="20261028.html">2026-10-28</a>
+</div>
+<footer>
+  權重：波動25 ＋ 流動性20 ＋ 量能20 ＋ 收盤強弱15 ＋ 順勢10 ＋ 法人10，漲跌停附近扣分。
+  Pivot=(高+低+收)/3，R1=2P−低，S1=2P−高；參考停損＝ATR×倍數（可在 config.py 調整）。
+</footer>
+<script src="../watchlist.js" data-wl-href="../watchlist.html"></script>
+</body>
+</html>
